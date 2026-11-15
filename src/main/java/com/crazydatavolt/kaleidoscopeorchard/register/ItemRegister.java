@@ -11,6 +11,7 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemNameBlockItem;
+import net.minecraft.world.item.SignItem;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -22,7 +23,7 @@ import static com.crazydatavolt.kaleidoscopeorchard.register.EffectsRegister.*;
 public class ItemRegister {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(KaleidoscopeOrchard.MODID);
 
-    //============ 水果 ============//
+    //============ 普通水果 ============//
     public static final DeferredItem<Item> STRAWBERRY = ITEMS.register("strawberry", () -> new ItemNameBlockItem(STRAWBERRY_PLANT_BLOCK.get(),new Item.Properties().food(
             buildFoodValue(2,1.2F).alwaysEdible().build())));
     public static final DeferredItem<Item> ORANGE = ITEMS.registerSimpleItem("orange", new Item.Properties().food(
@@ -33,6 +34,10 @@ public class ItemRegister {
             buildFoodValue(2,0.4F).alwaysEdible().build())));
     public static final DeferredItem<Item> LEMON = ITEMS.registerSimpleItem("lemon", new Item.Properties().food(
             buildFoodValue(4,2.4F).alwaysEdible().build()));
+
+
+
+    //============ 哈密瓜 ============//
 
 
 
@@ -52,7 +57,6 @@ public class ItemRegister {
 
     //============ 果树 ============//
     public static final DeferredItem<BlockItem> FRUIT_TREE_SAPLING = ITEMS.registerSimpleBlockItem("fruit_tree_sapling", FRUIT_TREE_SAPLING_BLOCK);
-    public static final DeferredItem<BlockItem> FRUIT_TREE_LOG = ITEMS.registerSimpleBlockItem("fruit_tree_log", FRUIT_TREE_LOG_BLOCK);
     public static final DeferredItem<BlockItem> FRUIT_TREE_LEAVES = ITEMS.registerSimpleBlockItem("fruit_tree_leaves", FRUIT_TREE_LEAVES_BLOCK);
     public static final DeferredItem<BlockItem> APPLE_LEAVES = ITEMS.registerSimpleBlockItem("apple_leaves", APPLE_LEAVES_BLOCK);
     public static final DeferredItem<BlockItem> ORANGE_LEAVES = ITEMS.registerSimpleBlockItem("orange_leaves", ORANGE_LEAVES_BLOCK);
@@ -62,11 +66,66 @@ public class ItemRegister {
 
 
 
-    //============ 洒水器&堆肥箱&沃土 ============//
-    public static final DeferredItem<BlockItem> SPRINKLER = ITEMS.registerSimpleBlockItem("sprinkler", SPRINKLER_BLOCK);
-    public static final DeferredItem<BlockItem> COMPOST_BIN = ITEMS.registerSimpleBlockItem("compost_bin", COMPOST_BIN_BLOCK);
-    public static final DeferredItem<BlockItem> RICH_SOIL = ITEMS.registerSimpleBlockItem("rich_soil", RICH_SOIL_BLOCK);
-    public static final DeferredItem<BlockItem> RICH_SOIL_FARMLAND = ITEMS.registerSimpleBlockItem("rich_soil_farmland", RICH_SOIL_FARMLAND_BLOCK);
+    //============ 桃树 ============//
+    public static final DeferredItem<BlockItem> PEACH_LOG = ITEMS.registerSimpleBlockItem(PEACH_LOG_BLOCK);
+    public static final DeferredItem<BlockItem> PEACH_WOOD = ITEMS.registerSimpleBlockItem(PEACH_WOOD_BLOCK);
+    public static final DeferredItem<BlockItem> STRIPPED_PEACH_LOG = ITEMS.registerSimpleBlockItem(STRIPPED_PEACH_LOG_BLOCK);
+    public static final DeferredItem<BlockItem> STRIPPED_PEACH_WOOD = ITEMS.registerSimpleBlockItem(STRIPPED_PEACH_WOOD_BLOCK);
+    public static final DeferredItem<BlockItem> PEACH_PLANKS = ITEMS.registerSimpleBlockItem(PEACH_PLANKS_BLOCK);
+    public static final DeferredItem<BlockItem> PEACH_SLAB = ITEMS.registerSimpleBlockItem(PEACH_SLAB_BLOCK);
+    public static final DeferredItem<BlockItem> PEACH_STAIRS = ITEMS.registerSimpleBlockItem(PEACH_STAIRS_BLOCK);
+    public static final DeferredItem<BlockItem> PEACH_FENCE = ITEMS.registerSimpleBlockItem(PEACH_FENCE_BLOCK);
+    public static final DeferredItem<BlockItem> PEACH_FENCE_GATE = ITEMS.registerSimpleBlockItem(PEACH_FENCE_GATE_BLOCK);
+    public static final DeferredItem<BlockItem> PEACH_DOOR = ITEMS.registerSimpleBlockItem(PEACH_DOOR_BLOCK);
+    public static final DeferredItem<BlockItem> PEACH_TRAPDOOR = ITEMS.registerSimpleBlockItem(PEACH_TRAPDOOR_BLOCK);
+    public static final DeferredItem<BlockItem> PEACH_BUTTON = ITEMS.registerSimpleBlockItem(PEACH_BUTTON_BLOCK);
+    public static final DeferredItem<BlockItem> PEACH_PRESSURE_PLATE = ITEMS.registerSimpleBlockItem(PEACH_PRESSURE_PLATE_BLOCK);
+    public static final DeferredItem<BlockItem> PEACH_SIGN = ITEMS.register("peach_sign",
+            () -> new SignItem(new Item.Properties().stacksTo(16), PEACH_SIGN_BLOCK.get(), PEACH_WALL_SIGN_BLOCK.get()));
+
+
+
+    //============ 芸香树 ============//
+    public static final DeferredItem<BlockItem> RUTACEAE_LOG = ITEMS.registerSimpleBlockItem(RUTACEAE_LOG_BLOCK);
+    public static final DeferredItem<BlockItem> RUTACEAE_WOOD = ITEMS.registerSimpleBlockItem(RUTACEAE_WOOD_BLOCK);
+    public static final DeferredItem<BlockItem> STRIPPED_RUTACEAE_LOG = ITEMS.registerSimpleBlockItem(STRIPPED_RUTACEAE_LOG_BLOCK);
+    public static final DeferredItem<BlockItem> STRIPPED_RUTACEAE_WOOD = ITEMS.registerSimpleBlockItem(STRIPPED_RUTACEAE_WOOD_BLOCK);
+    public static final DeferredItem<BlockItem> RUTACEAE_PLANKS = ITEMS.registerSimpleBlockItem(RUTACEAE_PLANKS_BLOCK);
+    public static final DeferredItem<BlockItem> RUTACEAE_SLAB = ITEMS.registerSimpleBlockItem(RUTACEAE_SLAB_BLOCK);
+    public static final DeferredItem<BlockItem> RUTACEAE_STAIRS = ITEMS.registerSimpleBlockItem(RUTACEAE_STAIRS_BLOCK);
+    public static final DeferredItem<BlockItem> RUTACEAE_FENCE = ITEMS.registerSimpleBlockItem(RUTACEAE_FENCE_BLOCK);
+    public static final DeferredItem<BlockItem> RUTACEAE_FENCE_GATE = ITEMS.registerSimpleBlockItem(RUTACEAE_FENCE_GATE_BLOCK);
+    public static final DeferredItem<BlockItem> RUTACEAE_DOOR = ITEMS.registerSimpleBlockItem(RUTACEAE_DOOR_BLOCK);
+    public static final DeferredItem<BlockItem> RUTACEAE_TRAPDOOR = ITEMS.registerSimpleBlockItem(RUTACEAE_TRAPDOOR_BLOCK);
+    public static final DeferredItem<BlockItem> RUTACEAE_BUTTON = ITEMS.registerSimpleBlockItem(RUTACEAE_BUTTON_BLOCK);
+    public static final DeferredItem<BlockItem> RUTACEAE_PRESSURE_PLATE = ITEMS.registerSimpleBlockItem(RUTACEAE_PRESSURE_PLATE_BLOCK);
+    public static final DeferredItem<BlockItem> RUTACEAE_SIGN = ITEMS.register("rutaceae_sign",
+            () -> new SignItem(new Item.Properties().stacksTo(16), RUTACEAE_SIGN_BLOCK.get(), RUTACEAE_WALL_SIGN_BLOCK.get()));
+
+
+
+    //============ 蔷薇树 ============//
+    public static final DeferredItem<BlockItem> ROSACEAE_LOG = ITEMS.registerSimpleBlockItem(ROSACEAE_LOG_BLOCK);
+    public static final DeferredItem<BlockItem> ROSACEAE_WOOD = ITEMS.registerSimpleBlockItem(ROSACEAE_WOOD_BLOCK);
+    public static final DeferredItem<BlockItem> STRIPPED_ROSACEAE_LOG = ITEMS.registerSimpleBlockItem(STRIPPED_ROSACEAE_LOG_BLOCK);
+    public static final DeferredItem<BlockItem> STRIPPED_ROSACEAE_WOOD = ITEMS.registerSimpleBlockItem(STRIPPED_ROSACEAE_WOOD_BLOCK);
+    public static final DeferredItem<BlockItem> ROSACEAE_PLANKS = ITEMS.registerSimpleBlockItem(ROSACEAE_PLANKS_BLOCK);
+    public static final DeferredItem<BlockItem> ROSACEAE_SLAB = ITEMS.registerSimpleBlockItem(ROSACEAE_SLAB_BLOCK);
+    public static final DeferredItem<BlockItem> ROSACEAE_STAIRS = ITEMS.registerSimpleBlockItem(ROSACEAE_STAIRS_BLOCK);
+    public static final DeferredItem<BlockItem> ROSACEAE_FENCE = ITEMS.registerSimpleBlockItem(ROSACEAE_FENCE_BLOCK);
+    public static final DeferredItem<BlockItem> ROSACEAE_FENCE_GATE = ITEMS.registerSimpleBlockItem(ROSACEAE_FENCE_GATE_BLOCK);
+    public static final DeferredItem<BlockItem> ROSACEAE_DOOR = ITEMS.registerSimpleBlockItem(ROSACEAE_DOOR_BLOCK);
+    public static final DeferredItem<BlockItem> ROSACEAE_TRAPDOOR = ITEMS.registerSimpleBlockItem(ROSACEAE_TRAPDOOR_BLOCK);
+    public static final DeferredItem<BlockItem> ROSACEAE_BUTTON = ITEMS.registerSimpleBlockItem(ROSACEAE_BUTTON_BLOCK);
+    public static final DeferredItem<BlockItem> ROSACEAE_PRESSURE_PLATE = ITEMS.registerSimpleBlockItem(ROSACEAE_PRESSURE_PLATE_BLOCK);
+    public static final DeferredItem<BlockItem> ROSACEAE_SIGN = ITEMS.register("rosaceae_sign",
+            () -> new SignItem(new Item.Properties().stacksTo(16), ROSACEAE_SIGN_BLOCK.get(), ROSACEAE_WALL_SIGN_BLOCK.get()));
+
+
+
+    //============ 沃土 ============//
+    public static final DeferredItem<BlockItem> RICH_SOIL = ITEMS.registerSimpleBlockItem(RICH_SOIL_BLOCK);
+    public static final DeferredItem<BlockItem> RICH_SOIL_FARMLAND = ITEMS.registerSimpleBlockItem(RICH_SOIL_FARMLAND_BLOCK);
 
 
 
@@ -89,7 +148,7 @@ public class ItemRegister {
     //============ 巧克力 ============//
     public static final DeferredItem<Item> CHOCOLATE = ITEMS.registerSimpleItem("chocolate", new Item.Properties().food(
             buildFoodValue(6,6).alwaysEdible().build()));
-    public static final DeferredItem<BlockItem> CHOCOLATE_BLOCK_ITEM = ITEMS.registerSimpleBlockItem("chocolate_block", CHOCOLATE_BLOCK);
+    public static final DeferredItem<BlockItem> CHOCOLATE_BLOCK_ITEM = ITEMS.registerSimpleBlockItem(CHOCOLATE_BLOCK);
 
 
 

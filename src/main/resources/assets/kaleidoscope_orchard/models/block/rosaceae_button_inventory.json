@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/button_inventory",
+  "textures": {
+    "texture": "kaleidoscope_orchard:block/rosaceae_planks"
+  }
+}

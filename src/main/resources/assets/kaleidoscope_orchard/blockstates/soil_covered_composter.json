@@ -1,0 +1,14 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "minecraft:block/composter"
+      }
+    },
+    {
+      "apply": {
+        "model": "kaleidoscope_orchard:block/soil_covered_composter_contents_0"
+      }
+    }
+  ]
+}

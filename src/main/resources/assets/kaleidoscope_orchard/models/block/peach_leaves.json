@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/leaves",
+  "textures": {
+    "all": "kaleidoscope_orchard:block/peach_leaves"
+  }
+}

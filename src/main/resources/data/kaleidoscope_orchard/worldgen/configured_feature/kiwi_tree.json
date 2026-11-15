@@ -60,7 +60,7 @@
     "trunk_provider": {
       "type": "minecraft:simple_state_provider",
       "state": {
-        "Name": "kaleidoscope_orchard:fruit_tree_log",
+        "Name": "kaleidoscope_orchard:rosaceae_log",
         "Properties": {
           "axis": "y"
         }

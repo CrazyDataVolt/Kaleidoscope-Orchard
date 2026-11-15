@@ -7,6 +7,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -23,20 +24,25 @@ import net.minecraft.world.level.block.grower.TreeGrower;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
 public class FruitTreeSaplingBlock extends FruitSaplingBlock {
-    private static final Map<Item, Supplier<Block>> TRANSFORMATIONS = new HashMap<>();
+    private static final Map<TagKey<Item>, Supplier<BlockState>> TRANSFORMATIONS = new HashMap<>();
     public FruitTreeSaplingBlock(TreeGrower treeGrower) {
         super(treeGrower);
     }
 
-    public static void registerTransformation(ItemLike item, Supplier<Block> targetBlockSupplier) {
-        TRANSFORMATIONS.put(item.asItem(), targetBlockSupplier);
-    }//注册方法
+    public static void registerTransformation(TagKey<Item> tag, Supplier<BlockState> targetStateSupplier) {
+        TRANSFORMATIONS.put(tag, targetStateSupplier);
+    }
+
+    public static Map<TagKey<Item>, Supplier<BlockState>> getTransformations() {
+        return Collections.unmodifiableMap(TRANSFORMATIONS);
+    }
 
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
@@ -44,8 +50,7 @@ public class FruitTreeSaplingBlock extends FruitSaplingBlock {
         Item item = stack.getItem();
         if (TRANSFORMATIONS.containsKey(item)) {
             if (!level.isClientSide) {
-                Block targetBlock = TRANSFORMATIONS.get(item).get();
-                level.setBlock(pos, targetBlock.defaultBlockState(), Block.UPDATE_ALL);
+                level.setBlock(pos, TRANSFORMATIONS.get(item).get(), Block.UPDATE_ALL);
                 level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, pos, Block.getId(state));
                 level.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1.0F, 1.0F);
                 if (!player.isCreative()) {

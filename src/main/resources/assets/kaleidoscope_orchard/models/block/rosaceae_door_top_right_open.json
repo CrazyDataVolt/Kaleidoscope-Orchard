@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_top_right_open",
+  "textures": {
+    "bottom": "kaleidoscope_orchard:block/rosaceae_door_bottom",
+    "top": "kaleidoscope_orchard:block/rosaceae_door_top"
+  }
+}

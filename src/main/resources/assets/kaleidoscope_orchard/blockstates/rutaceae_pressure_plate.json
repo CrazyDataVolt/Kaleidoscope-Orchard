@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "kaleidoscope_orchard:block/rutaceae_pressure_plate"
+    },
+    "powered=true": {
+      "model": "kaleidoscope_orchard:block/rutaceae_pressure_plate_down"
+    }
+  }
+}

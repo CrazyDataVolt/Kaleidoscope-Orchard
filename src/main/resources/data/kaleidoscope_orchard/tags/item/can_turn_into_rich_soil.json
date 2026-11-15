@@ -1,0 +1,10 @@
+{
+  "values": [
+    "minecraft:coarse_dirt",
+    "minecraft:dirt",
+    "minecraft:grass_block",
+    "minecraft:dirt_path",
+    "minecraft:farmland",
+    "minecraft:mud"
+  ]
+}

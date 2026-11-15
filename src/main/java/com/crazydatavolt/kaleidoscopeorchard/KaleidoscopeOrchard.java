@@ -3,6 +3,7 @@ package com.crazydatavolt.kaleidoscopeorchard;
 import com.crazydatavolt.kaleidoscopeorchard.config.CilentConfig;
 import com.crazydatavolt.kaleidoscopeorchard.config.ServerConfig;
 import com.crazydatavolt.kaleidoscopeorchard.register.FluidRegister;
+import com.mojang.logging.LogUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -11,6 +12,7 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.common.NeoForgeMod;
+import org.slf4j.Logger;
 
 import java.util.List;
 
@@ -25,6 +27,7 @@ import static com.crazydatavolt.kaleidoscopeorchard.register.TabRegister.CREATIV
 public class KaleidoscopeOrchard {
 
     public static final String MODID = "kaleidoscope_orchard";
+    public static final Logger LOGGER = LogUtils.getLogger();
 
     public static ResourceLocation path(String path){
         return ResourceLocation.fromNamespaceAndPath(MODID, path);

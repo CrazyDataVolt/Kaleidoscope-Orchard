@@ -6,21 +6,22 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.LiquidBlockContainer;
-import net.minecraft.world.level.block.RootedDirtBlock;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.material.FluidState;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class FruitTreeRootBlock extends RootedDirtBlock {
@@ -43,23 +44,29 @@ public class FruitTreeRootBlock extends RootedDirtBlock {
         boolean fertility = false;
         int richSoil = 0;
 
-        for (BlockPos targetPos : BlockPos.betweenClosed(pos1, pos2)) {
-            if(level.getBlockState(targetPos).is(OrchardTag.Blocks.RICH_SOIL)){
-                richSoil = richSoil + 1;
-            }
-            if (richSoil == 6){
-                fertility = true;
-                break;
+        List<BlockPos> positions = new ArrayList<>();
+        for (BlockPos p : BlockPos.betweenClosed(pos1, pos2)) {
+            positions.add(p.immutable());
+        }
+
+        for (int i = positions.size() - 1; i > 0; i--) {
+            int j = random.nextInt(i + 1);
+            Collections.swap(positions, i, j);
+        }
+
+        for (BlockPos p : positions) {
+            if (level.getBlockState(p).is(OrchardTag.Blocks.RICH_SOIL)) {
+                richSoil++;
+                if (richSoil >= 6) {
+                    fertility = true;
+                    break;
+                }
             }
         }
 
-        for (BlockPos targetPos : BlockPos.betweenClosed(pos1, pos2)) {
-            if(!water){
-                water = absorbWater(level,targetPos);
-            }
-            if(!fertility){
-                fertility = absorbFertility(level,targetPos);
-            }
+        for (BlockPos p : positions) {
+            if (!water) water = absorbWater(level, p);
+            if (!fertility) fertility = absorbFertility(level, p);
             if (water && fertility) break;
         }
 
@@ -77,19 +84,24 @@ public class FruitTreeRootBlock extends RootedDirtBlock {
         }
     }
 
-    private Boolean absorbWater(Level level, BlockPos targetPos){
+    private Boolean absorbWater(Level level, BlockPos targetPos) {
         BlockState state = level.getBlockState(targetPos);
+        FluidState fluid = state.getFluidState();
 
-        if (state.is(Blocks.WATER)) {
-            level.setBlock(targetPos, Blocks.AIR.defaultBlockState(), 3);
-            return true;
-        } else if (state.hasProperty(BlockStateProperties.WATERLOGGED) && state.getValue(BlockStateProperties.WATERLOGGED)) {
-            level.setBlock(targetPos, state.setValue(BlockStateProperties.WATERLOGGED, false), 3);
-            return true;
-        } else if (state.getBlock() instanceof LiquidBlockContainer){
-            level.destroyBlock(targetPos, true);
-            level.setBlock(targetPos, Blocks.AIR.defaultBlockState(), 3);
-            return true;
+        if (!fluid.is(FluidTags.WATER)) return false;
+
+        if (state.getBlock() instanceof BucketPickup pickup) {
+            ItemStack picked = pickup.pickupBlock(null, level, targetPos, state);
+            if (!picked.isEmpty()) return true;
+        }
+        level.destroyBlock(targetPos, true);
+
+        state = level.getBlockState(targetPos);
+        fluid = state.getFluidState();
+
+        if (fluid.is(FluidTags.WATER) && state.getBlock() instanceof BucketPickup pickup) {
+            ItemStack picked = pickup.pickupBlock(null, level, targetPos, state);
+            if (!picked.isEmpty()) return true;
         }
         return false;
     }

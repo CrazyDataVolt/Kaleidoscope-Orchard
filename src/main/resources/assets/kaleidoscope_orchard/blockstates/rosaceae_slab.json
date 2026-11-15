@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "kaleidoscope_orchard:block/rosaceae_slab"
+    },
+    "type=double": {
+      "model": "kaleidoscope_orchard:block/rosaceae_planks"
+    },
+    "type=top": {
+      "model": "kaleidoscope_orchard:block/rosaceae_slab_top"
+    }
+  }
+}

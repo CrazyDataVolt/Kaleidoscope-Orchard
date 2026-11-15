@@ -26,7 +26,6 @@ public class FruitTreeScene {
     public static void scene1(SceneBuilder scene, SceneBuildingUtil util) {
         BlockPos pos = util.grid().at(2, 1, 2);
 
-        // ---- 以下三个占位，替换成你自己的方块/物品 ----
         BlockState blockA = BlockRegister.FRUIT_TREE_SAPLING_BLOCK.get().defaultBlockState();
         BlockState blockB = BlockRegister.ORANGE_SAPLING_BLOCK.get().defaultBlockState();
         ItemStack itemB = new ItemStack(ItemRegister.ORANGE.get());

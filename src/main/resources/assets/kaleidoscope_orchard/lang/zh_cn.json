@@ -1,5 +1,6 @@
 {
-  "itemGroup.kaleidoscope_orchard": "森罗物语：果园",
+  "itemGroup.kaleidoscope_orchard": "森罗果园：美食",
+  "itemGroup.kaleidoscope_orchard.block": "森罗果园：功能与建筑方块",
 
   "item.kaleidoscope_orchard.strawberry": "草莓",
   "item.kaleidoscope_orchard.orange": "橙子",
@@ -104,6 +105,9 @@
 
   "effect.kaleidoscope_orchard.hit_recover": "受击回复",
   "effect.kaleidoscope_orchard.golden_defence": "护身",
+
+  "kaleidoscope_orchard.jei.root_absorb": "果树根吸收",
+  "kaleidoscope_orchard.jei.fruit_tree_grafting": "果树嫁接",
 
   "kaleidoscope_orchard.ponder.tag.orchard": "果园",
   "kaleidoscope_orchard.ponder.tag.orchard.description": "学习与水果相关的种植知识",

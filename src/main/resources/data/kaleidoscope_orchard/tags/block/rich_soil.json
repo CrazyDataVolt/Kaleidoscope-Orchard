@@ -1,6 +1,22 @@
 {
   "values": [
     "kaleidoscope_orchard:rich_soil",
-    "kaleidoscope_orchard:rich_soil_farmland"
+    "kaleidoscope_orchard:rich_soil_farmland",
+    { "id": "farmersdelight:rich_soil", "required": false },
+    { "id": "farmersdelight:rich_soil_farmland", "required": false },
+    { "id": "farmersdelight:organic_compost", "required": false },
+    { "id": "farm_and_charm:fertilized_soil", "required": false },
+    { "id": "twilightforest:uberous_soil", "required": false },
+    { "id": "poopsky:poop_block", "required": false },
+    { "id": "poopsky:dried_poop_block", "required": false },
+    { "id": "poopsky:chili_poop_block", "required": false },
+    { "id": "poopsky:dried_chili_poop_block", "required": false },
+    { "id": "poopsky:raw_poop_block", "required": false },
+    { "id": "poopsky:raw_sapling_poop_block", "required": false },
+    { "id": "poopsky:raw_wither_poop_block", "required": false },
+    { "id": "poopsky:raw_sea_poop_block", "required": false },
+    { "id": "poopsky:poop_sand", "required": false },
+    { "id": "poopsky:poop_farmland", "required": false },
+    { "id": "poopsky:poolime_maggots_block", "required": false }
   ]
 }

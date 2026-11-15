@@ -3,18 +3,18 @@ package com.crazydatavolt.kaleidoscopeorchard.register;
 import com.crazydatavolt.kaleidoscopeorchard.KaleidoscopeOrchard;
 import com.crazydatavolt.kaleidoscopeorchard.block.*;
 import com.crazydatavolt.kaleidoscopeorchard.init.OrchardTreeGrower;
+import com.crazydatavolt.kaleidoscopeorchard.init.OrchardWoodType;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.drink.TeacupBlock;
 import com.github.ysbbbbbb.kaleidoscopetavern.block.brew.DrinkBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.registries.DeferredBlock;
@@ -30,7 +30,7 @@ public class BlockRegister {
 
 
 
-    //============ 果树 ============//
+    //============ 果树基础部分 ============//
     public static final DeferredBlock<Block> FRUIT_TREE_SAPLING_BLOCK = BLOCKS.registerBlock(
             "fruit_tree_sapling",
             properties -> new FruitTreeSaplingBlock(OrchardTreeGrower.FRUIT_TREE_GROWER)
@@ -53,10 +53,7 @@ public class BlockRegister {
             properties -> new FruitTreeRootBlock()
     );
 
-    public static final DeferredBlock<Block> FRUIT_TREE_LOG_BLOCK = BLOCKS.registerBlock(
-            "fruit_tree_log",
-            properties -> new FruitTreeLogBlock(Blocks.STRIPPED_OAK_LOG)
-    );
+
 
     public static final DeferredBlock<Block> FRUIT_TREE_LEAVES_BLOCK = BLOCKS.registerBlock(
             "fruit_tree_leaves", properties -> new FruitTreeLeavesBlock()
@@ -80,20 +77,218 @@ public class BlockRegister {
 
 
 
-    //============ 洒水器&堆肥箱&沃土 ============//
-    public static final DeferredBlock<Block> SPRINKLER_BLOCK = BLOCKS.registerBlock(
-            "sprinkler", properties -> new SprinklerBlock()
+    //============ 桃树及其相关木制品 ============//
+    public static final DeferredBlock<FruitTreeLogBlock> PEACH_LOG_BLOCK = BLOCKS.register(
+            "peach_log",
+            () -> new FruitTreeLogBlock(MapColor.COLOR_PINK)
     );
-    public static final DeferredBlock<Block> COMPOST_BIN_BLOCK = BLOCKS.registerBlock(
-            "compost_bin", properties -> new CompostBinBlock()
+    public static final DeferredBlock<FruitTreeLogBlock> PEACH_WOOD_BLOCK = BLOCKS.register(
+            "peach_wood",
+            () -> new FruitTreeLogBlock(MapColor.COLOR_PINK)
     );
+    public static final DeferredBlock<FruitTreeLogBlock> STRIPPED_PEACH_LOG_BLOCK = BLOCKS.register(
+            "stripped_peach_log",
+            () -> new FruitTreeLogBlock(MapColor.COLOR_PINK)
+    );
+    public static final DeferredBlock<FruitTreeLogBlock> STRIPPED_PEACH_WOOD_BLOCK = BLOCKS.register(
+            "stripped_peach_wood",
+            () -> new FruitTreeLogBlock(MapColor.COLOR_PINK)
+    );
+    public static final DeferredBlock<Block> PEACH_PLANKS_BLOCK = BLOCKS.register(
+            "peach_planks",
+            () -> new Block(planksProperties(MapColor.COLOR_ORANGE))
+    );
+    public static final DeferredBlock<SlabBlock> PEACH_SLAB_BLOCK = BLOCKS.register(
+            "peach_slab",
+            () -> new SlabBlock(slabProperties(MapColor.COLOR_ORANGE))
+    );
+    public static final DeferredBlock<StairBlock> PEACH_STAIRS_BLOCK = BLOCKS.register(
+            "peach_stairs",
+            () -> new StairBlock(
+                    PEACH_PLANKS_BLOCK.get().defaultBlockState(),
+                    planksProperties(MapColor.COLOR_ORANGE)
+            )
+    );
+    public static final DeferredBlock<FenceBlock> PEACH_FENCE_BLOCK = BLOCKS.register(
+            "peach_fence",
+            () -> new FenceBlock(planksProperties(MapColor.COLOR_ORANGE))
+    );
+    public static final DeferredBlock<FenceGateBlock> PEACH_FENCE_GATE_BLOCK = BLOCKS.register(
+            "peach_fence_gate",
+            () -> new FenceGateBlock(OrchardWoodType.PEACH, planksProperties(MapColor.COLOR_ORANGE))
+    );
+    public static final DeferredBlock<DoorBlock> PEACH_DOOR_BLOCK = BLOCKS.register(
+            "peach_door",
+            () -> new DoorBlock(OrchardWoodType.PEACH_SET, planksProperties(MapColor.COLOR_ORANGE).noOcclusion())
+    );
+    public static final DeferredBlock<TrapDoorBlock> PEACH_TRAPDOOR_BLOCK = BLOCKS.register(
+            "peach_trapdoor",
+            () -> new TrapDoorBlock(OrchardWoodType.PEACH_SET, planksProperties(MapColor.COLOR_ORANGE).noOcclusion())
+    );
+    public static final DeferredBlock<ButtonBlock> PEACH_BUTTON_BLOCK = BLOCKS.register(
+            "peach_button",
+            () -> new ButtonBlock(OrchardWoodType.PEACH_SET, 30, planksProperties(MapColor.COLOR_ORANGE).noCollission())
+    );
+    public static final DeferredBlock<PressurePlateBlock> PEACH_PRESSURE_PLATE_BLOCK = BLOCKS.register(
+            "peach_pressure_plate",
+            () -> new PressurePlateBlock(OrchardWoodType.PEACH_SET, planksProperties(MapColor.COLOR_ORANGE))
+    );
+    public static final DeferredBlock<StandingSignBlock> PEACH_SIGN_BLOCK = BLOCKS.register(
+            "peach_sign",
+            () -> new StandingSignBlock(OrchardWoodType.PEACH, planksProperties(MapColor.COLOR_ORANGE))
+    );
+    public static final DeferredBlock<WallSignBlock> PEACH_WALL_SIGN_BLOCK = BLOCKS.register(
+            "peach_wall_sign",
+            () -> new WallSignBlock(OrchardWoodType.PEACH, planksProperties(MapColor.COLOR_ORANGE))
+    );
+
+
+
+    //============ 芸香木及其相关木制品 ============//
+    public static final DeferredBlock<FruitTreeLogBlock> RUTACEAE_LOG_BLOCK = BLOCKS.register(
+            "rutaceae_log",
+            () -> new FruitTreeLogBlock(MapColor.COLOR_YELLOW)
+    );
+    public static final DeferredBlock<FruitTreeLogBlock> RUTACEAE_WOOD_BLOCK = BLOCKS.register(
+            "rutaceae_wood",
+            () -> new FruitTreeLogBlock(MapColor.COLOR_YELLOW)
+    );
+    public static final DeferredBlock<FruitTreeLogBlock> STRIPPED_RUTACEAE_LOG_BLOCK = BLOCKS.register(
+            "stripped_rutaceae_log",
+            () -> new FruitTreeLogBlock(MapColor.COLOR_YELLOW)
+    );
+    public static final DeferredBlock<FruitTreeLogBlock> STRIPPED_RUTACEAE_WOOD_BLOCK = BLOCKS.register(
+            "stripped_rutaceae_wood",
+            () -> new FruitTreeLogBlock(MapColor.COLOR_YELLOW)
+    );
+    public static final DeferredBlock<Block> RUTACEAE_PLANKS_BLOCK = BLOCKS.register(
+            "rutaceae_planks",
+            () -> new Block(planksProperties(MapColor.COLOR_YELLOW))
+    );
+    public static final DeferredBlock<SlabBlock> RUTACEAE_SLAB_BLOCK = BLOCKS.register(
+            "rutaceae_slab",
+            () -> new SlabBlock(slabProperties(MapColor.COLOR_YELLOW))
+    );
+    public static final DeferredBlock<StairBlock> RUTACEAE_STAIRS_BLOCK = BLOCKS.register(
+            "rutaceae_stairs",
+            () -> new StairBlock(
+                    RUTACEAE_PLANKS_BLOCK.get().defaultBlockState(),
+                    planksProperties(MapColor.COLOR_YELLOW)
+            )
+    );
+    public static final DeferredBlock<FenceBlock> RUTACEAE_FENCE_BLOCK = BLOCKS.register(
+            "rutaceae_fence",
+            () -> new FenceBlock(planksProperties(MapColor.COLOR_YELLOW))
+    );
+    public static final DeferredBlock<FenceGateBlock> RUTACEAE_FENCE_GATE_BLOCK = BLOCKS.register(
+            "rutaceae_fence_gate",
+            () -> new FenceGateBlock(OrchardWoodType.RUTACEAE, planksProperties(MapColor.COLOR_YELLOW))
+    );
+    public static final DeferredBlock<DoorBlock> RUTACEAE_DOOR_BLOCK = BLOCKS.register(
+            "rutaceae_door",
+            () -> new DoorBlock(OrchardWoodType.RUTACEAE_SET, planksProperties(MapColor.COLOR_YELLOW).noOcclusion())
+    );
+    public static final DeferredBlock<TrapDoorBlock> RUTACEAE_TRAPDOOR_BLOCK = BLOCKS.register(
+            "rutaceae_trapdoor",
+            () -> new TrapDoorBlock(OrchardWoodType.RUTACEAE_SET, planksProperties(MapColor.COLOR_YELLOW).noOcclusion())
+    );
+    public static final DeferredBlock<ButtonBlock> RUTACEAE_BUTTON_BLOCK = BLOCKS.register(
+            "rutaceae_button",
+            () -> new ButtonBlock(OrchardWoodType.RUTACEAE_SET, 30, planksProperties(MapColor.COLOR_YELLOW).noCollission())
+    );
+    public static final DeferredBlock<PressurePlateBlock> RUTACEAE_PRESSURE_PLATE_BLOCK = BLOCKS.register(
+            "rutaceae_pressure_plate",
+            () -> new PressurePlateBlock(OrchardWoodType.RUTACEAE_SET, planksProperties(MapColor.COLOR_YELLOW))
+    );
+    public static final DeferredBlock<StandingSignBlock> RUTACEAE_SIGN_BLOCK = BLOCKS.register(
+            "rutaceae_sign",
+            () -> new StandingSignBlock(OrchardWoodType.RUTACEAE, planksProperties(MapColor.COLOR_YELLOW))
+    );
+    public static final DeferredBlock<WallSignBlock> RUTACEAE_WALL_SIGN_BLOCK = BLOCKS.register(
+            "rutaceae_wall_sign",
+            () -> new WallSignBlock(OrchardWoodType.RUTACEAE, planksProperties(MapColor.COLOR_YELLOW))
+    );
+
+
+
+    //============ 蔷薇木及其相关木制品 ============//
+    public static final DeferredBlock<FruitTreeLogBlock> ROSACEAE_LOG_BLOCK = BLOCKS.register(
+            "rosaceae_log",
+            () -> new FruitTreeLogBlock(MapColor.COLOR_RED)
+    );
+    public static final DeferredBlock<FruitTreeLogBlock> ROSACEAE_WOOD_BLOCK = BLOCKS.register(
+            "rosaceae_wood",
+            () -> new FruitTreeLogBlock(MapColor.COLOR_RED)
+    );
+    public static final DeferredBlock<FruitTreeLogBlock> STRIPPED_ROSACEAE_LOG_BLOCK = BLOCKS.register(
+            "stripped_rosaceae_log",
+            () -> new FruitTreeLogBlock(MapColor.COLOR_RED)
+    );
+    public static final DeferredBlock<FruitTreeLogBlock> STRIPPED_ROSACEAE_WOOD_BLOCK = BLOCKS.register(
+            "stripped_rosaceae_wood",
+            () -> new FruitTreeLogBlock(MapColor.COLOR_RED)
+    );
+    public static final DeferredBlock<Block> ROSACEAE_PLANKS_BLOCK = BLOCKS.register(
+            "rosaceae_planks",
+            () -> new Block(planksProperties(MapColor.COLOR_RED))
+    );
+    public static final DeferredBlock<SlabBlock> ROSACEAE_SLAB_BLOCK = BLOCKS.register(
+            "rosaceae_slab",
+            () -> new SlabBlock(slabProperties(MapColor.COLOR_RED))
+    );
+    public static final DeferredBlock<StairBlock> ROSACEAE_STAIRS_BLOCK = BLOCKS.register(
+            "rosaceae_stairs",
+            () -> new StairBlock(
+                    ROSACEAE_PLANKS_BLOCK.get().defaultBlockState(),
+                    planksProperties(MapColor.COLOR_RED)
+            )
+    );
+    public static final DeferredBlock<FenceBlock> ROSACEAE_FENCE_BLOCK = BLOCKS.register(
+            "rosaceae_fence",
+            () -> new FenceBlock(planksProperties(MapColor.COLOR_RED))
+    );
+    public static final DeferredBlock<FenceGateBlock> ROSACEAE_FENCE_GATE_BLOCK = BLOCKS.register(
+            "rosaceae_fence_gate",
+            () -> new FenceGateBlock(OrchardWoodType.ROSACEAE, planksProperties(MapColor.COLOR_RED))
+    );
+    public static final DeferredBlock<DoorBlock> ROSACEAE_DOOR_BLOCK = BLOCKS.register(
+            "rosaceae_door",
+            () -> new DoorBlock(OrchardWoodType.ROSACEAE_SET, planksProperties(MapColor.COLOR_RED).noOcclusion())
+    );
+    public static final DeferredBlock<TrapDoorBlock> ROSACEAE_TRAPDOOR_BLOCK = BLOCKS.register(
+            "rosaceae_trapdoor",
+            () -> new TrapDoorBlock(OrchardWoodType.ROSACEAE_SET, planksProperties(MapColor.COLOR_RED).noOcclusion())
+    );
+    public static final DeferredBlock<ButtonBlock> ROSACEAE_BUTTON_BLOCK = BLOCKS.register(
+            "rosaceae_button",
+            () -> new ButtonBlock(OrchardWoodType.ROSACEAE_SET, 30, planksProperties(MapColor.COLOR_RED).noCollission())
+    );
+    public static final DeferredBlock<PressurePlateBlock> ROSACEAE_PRESSURE_PLATE_BLOCK = BLOCKS.register(
+            "rosaceae_pressure_plate",
+            () -> new PressurePlateBlock(OrchardWoodType.ROSACEAE_SET, planksProperties(MapColor.COLOR_RED))
+    );
+    public static final DeferredBlock<StandingSignBlock> ROSACEAE_SIGN_BLOCK = BLOCKS.register(
+            "rosaceae_sign",
+            () -> new StandingSignBlock(OrchardWoodType.ROSACEAE, planksProperties(MapColor.COLOR_RED))
+    );
+    public static final DeferredBlock<WallSignBlock> ROSACEAE_WALL_SIGN_BLOCK = BLOCKS.register(
+            "rosaceae_wall_sign",
+            () -> new WallSignBlock(OrchardWoodType.ROSACEAE, planksProperties(MapColor.COLOR_RED))
+    );
+
+
+
+
+    //============ 沃土 ============//
     public static final DeferredBlock<Block> RICH_SOIL_BLOCK = BLOCKS.registerBlock(
             "rich_soil", properties -> new RichSoilBlock()
     );
     public static final DeferredBlock<Block> RICH_SOIL_FARMLAND_BLOCK = BLOCKS.registerBlock(
             "rich_soil_farmland", properties -> new RichSoilFarmBlock()
     );
-
+    public static final DeferredBlock<Block> SOIL_COVERED_COMPOSTER_BLOCK = BLOCKS.registerBlock(
+            "soil_covered_composter", properties -> new ComposterBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.COMPOSTER))
+    );
 
 
     //============ 植株 ============//
@@ -224,5 +419,19 @@ public class BlockRegister {
     );
 
 
+
+
+//木板辅助方法
+    private static BlockBehaviour.Properties planksProperties(MapColor color) {
+        return BlockBehaviour.Properties.of()
+                .mapColor(color)
+                .strength(2.0F, 3.0F)
+                .sound(SoundType.WOOD)
+                .ignitedByLava(); // 1.21+ 用 ignitedByLava 替代旧版 flammable
+    }
+
+    private static BlockBehaviour.Properties slabProperties(MapColor color) {
+        return planksProperties(color).requiresCorrectToolForDrops();
+    }
 
 }

@@ -1,6 +1,7 @@
 {
   "values": [
     "minecraft:mycelium",
-    "minecraft:podzol"
+    "minecraft:podzol",
+    { "id": "poopsky:mycelium_block", "required": false }
   ]
 }

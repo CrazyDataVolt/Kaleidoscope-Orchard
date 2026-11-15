@@ -41,7 +41,7 @@ public class ServerEvent {
         InteractionHand hand = event.getHand();
         ItemStack stack = player.getItemInHand(hand);
 
-        if(level.getBlockState(pos).is(Blocks.MELON) && (stack.is(ItemTags.SWORDS) || stack.is(ItemTags.AXES) || stack.is(OrchardTag.CommonItems.C_KNIFE))){
+        if(level.getBlockState(pos).is(Blocks.MELON) && (stack.is(ItemTags.SWORDS) || stack.is(ItemTags.AXES) || stack.is(OrchardTag.CommonItems.KNIFE))){
             level.setBlock(pos, BlockRegister.OPEN_MELON_BLOCK.get().defaultBlockState(), Block.UPDATE_ALL_IMMEDIATE);
             level.playSound(null, pos, SoundEvents.BAMBOO_WOOD_BREAK, SoundSource.BLOCKS, 1.0F, 1.0F);
             event.setCancellationResult(InteractionResult.SUCCESS);
@@ -55,17 +55,23 @@ public class ServerEvent {
             //注册可燃烧的方块
             FireBlock fire = (FireBlock) Blocks.FIRE;
             //树干
-            fire.setFlammable(BlockRegister.FRUIT_TREE_LOG_BLOCK.get(), 5, 5);
+            fire.setFlammable(BlockRegister.ROSACEAE_LOG_BLOCK.get(), 5, 5);
             //树叶
             fire.setFlammable(BlockRegister.FRUIT_TREE_LEAVES_BLOCK.get(), 30, 60);
             fire.setFlammable(BlockRegister.APPLE_LEAVES_BLOCK.get(), 30, 60);
             fire.setFlammable(BlockRegister.ORANGE_LEAVES_BLOCK.get(), 30, 60);
             fire.setFlammable(BlockRegister.KIWI_LEAVES_BLOCK.get(), 30, 60);
 
-            //注册树苗
-            FruitTreeSaplingBlock.registerTransformation(ItemRegister.ORANGE.get(), BlockRegister.ORANGE_SAPLING_BLOCK);
-            FruitTreeSaplingBlock.registerTransformation(ItemRegister.KIWI.get(), BlockRegister.KIWI_SAPLING_BLOCK);
-            FruitTreeSaplingBlock.registerTransformation(ItemRegister.LEMON.get(), BlockRegister.LEMON_SAPLING_BLOCK);
+            //树苗嫁接
+            FruitTreeSaplingBlock.registerTransformation(
+                    OrchardTag.CommonItems.ORANGE,
+                    () -> BlockRegister.ORANGE_SAPLING_BLOCK.get().defaultBlockState());
+            FruitTreeSaplingBlock.registerTransformation(
+                    OrchardTag.CommonItems.KIWI,
+                    () -> BlockRegister.KIWI_SAPLING_BLOCK.get().defaultBlockState());
+            FruitTreeSaplingBlock.registerTransformation(
+                    OrchardTag.CommonItems.LEMON,
+                    () -> BlockRegister.LEMON_SAPLING_BLOCK.get().defaultBlockState());
         });
     }
 

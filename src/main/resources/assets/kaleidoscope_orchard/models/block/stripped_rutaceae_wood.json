@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "kaleidoscope_orchard:block/stripped_rutaceae_log",
+    "side": "kaleidoscope_orchard:block/stripped_rutaceae_log"
+  }
+}

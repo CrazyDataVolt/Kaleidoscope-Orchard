@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/pressure_plate_up",
+  "textures": {
+    "texture": "kaleidoscope_orchard:block/peach_planks"
+  }
+}

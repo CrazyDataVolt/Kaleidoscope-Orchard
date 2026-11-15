@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "kaleidoscope_orchard:block/rutaceae_planks",
+    "side": "kaleidoscope_orchard:block/rutaceae_planks",
+    "top": "kaleidoscope_orchard:block/rutaceae_planks"
+  }
+}
