@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "kaleidoscope_orchard:block/rutaceae_hanging_sign"
+      "model": "kaleidoscope_orchard:block/wood/rutaceae/hanging_sign"
     }
   }
 }

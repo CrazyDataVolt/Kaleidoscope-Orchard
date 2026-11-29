@@ -1,6 +1,7 @@
 package com.crazydatavolt.kaleidoscopeorchard.block;
 
 import com.crazydatavolt.kaleidoscopeorchard.KaleidoscopeOrchard;
+import com.crazydatavolt.kaleidoscopeorchard.compat.ponder.init.PonderCompat;
 import com.crazydatavolt.kaleidoscopeorchard.register.BlockRegister;
 import com.crazydatavolt.kaleidoscopeorchard.register.ItemRegister;
 import net.minecraft.core.BlockPos;
@@ -47,12 +48,15 @@ public class FruitTreeSaplingBlock extends FruitSaplingBlock {
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                               Player player, InteractionHand hand, BlockHitResult hitResult) {
-        Item item = stack.getItem();
-        if (TRANSFORMATIONS.containsKey(item)) {
+        for (var entry : TRANSFORMATIONS.entrySet()) {
+            if (!stack.is(entry.getKey())) continue;
+
             if (!level.isClientSide) {
-                level.setBlock(pos, TRANSFORMATIONS.get(item).get(), Block.UPDATE_ALL);
+                BlockState target = entry.getValue().get();
+                level.setBlock(pos, target, Block.UPDATE_ALL);
                 level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, pos, Block.getId(state));
-                level.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1.0F, 1.0F);
+                level.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES,
+                        SoundSource.BLOCKS, 1.0F, 1.0F);
                 if (!player.isCreative()) {
                     stack.shrink(1);
                 }
@@ -64,15 +68,17 @@ public class FruitTreeSaplingBlock extends FruitSaplingBlock {
 
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> components, TooltipFlag flag) {
-        if(!flag.hasShiftDown()){
-            KaleidoscopeOrchard.addTooltip(components, this.getDescriptionId());
-            KaleidoscopeOrchard.addTooltip(components, this.getDescriptionId(), "shift");
-        }else{
-            KaleidoscopeOrchard.addTooltip(components, this.getDescriptionId(), "1");
-            KaleidoscopeOrchard.addTooltip(components, this.getDescriptionId(), "2");
-            KaleidoscopeOrchard.addTooltip(components, this.getDescriptionId(), "3");
-            KaleidoscopeOrchard.addTooltip(components, this.getDescriptionId(), "4");
-            KaleidoscopeOrchard.addTooltip(components, this.getDescriptionId(), "5");
+        if (!PonderCompat.PONDER_LOADED) {
+            if (!flag.hasShiftDown()) {
+                KaleidoscopeOrchard.addTooltip(components, this.getDescriptionId());
+                KaleidoscopeOrchard.addTooltip(components, this.getDescriptionId(), "shift");
+            } else {
+                KaleidoscopeOrchard.addTooltip(components, this.getDescriptionId(), "1");
+                KaleidoscopeOrchard.addTooltip(components, this.getDescriptionId(), "2");
+                KaleidoscopeOrchard.addTooltip(components, this.getDescriptionId(), "3");
+                KaleidoscopeOrchard.addTooltip(components, this.getDescriptionId(), "4");
+                KaleidoscopeOrchard.addTooltip(components, this.getDescriptionId(), "5");
+            }
         }
     }
 }

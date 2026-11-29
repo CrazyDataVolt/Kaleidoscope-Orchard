@@ -1,0 +1,8 @@
+{
+  "type": "kaleidoscope_tavern:pressing_tub",
+  "fluid": "kaleidoscope_orchard:chorus_juice",
+  "ingredient": {
+    "item": "kaleidoscope_orchard:chorus_slice"
+  },
+  "fluid_amount": 125
+}

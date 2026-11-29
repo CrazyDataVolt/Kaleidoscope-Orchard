@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "trapdoors",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {"item": "kaleidoscope_orchard:rosaceae_planks"}
+  },
+  "result": {
+    "id": "kaleidoscope_orchard:rosaceae_trapdoor",
+    "count": 2
+  }
+}

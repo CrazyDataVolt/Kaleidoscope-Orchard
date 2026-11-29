@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "kaleidoscope_orchard:block/rosaceae_leaves"
+      "model": "kaleidoscope_orchard:block/leaves/rosaceae/normal"
     }
   }
 }

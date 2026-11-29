@@ -1,0 +1,6 @@
+{
+    "parent": "kaleidoscope_orchard:block/dirt_composter_contents/0",
+    "textures": {
+        "inside": "kaleidoscope_orchard:block/dirt_composter_contents_4"
+    }
+}

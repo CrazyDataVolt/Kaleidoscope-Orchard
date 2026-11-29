@@ -1,15 +1,15 @@
 {
   "variants": {
     "axis=x": {
-      "model": "kaleidoscope_orchard:block/stripped_rutaceae_wood",
+      "model": "kaleidoscope_orchard:block/wood/rutaceae/stripped_wood",
       "x": 90,
       "y": 90
     },
     "axis=y": {
-      "model": "kaleidoscope_orchard:block/stripped_rutaceae_wood"
+      "model": "kaleidoscope_orchard:block/wood/rutaceae/stripped_wood"
     },
     "axis=z": {
-      "model": "kaleidoscope_orchard:block/stripped_rutaceae_wood",
+      "model": "kaleidoscope_orchard:block/wood/rutaceae/stripped_wood",
       "x": 90
     }
   }

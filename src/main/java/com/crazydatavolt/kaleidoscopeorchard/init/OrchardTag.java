@@ -31,10 +31,11 @@ public class OrchardTag {
 
     public static class CommonItems {
         public static final TagKey<Item> KNIFE = createCommonTag("knife");
+        public static final TagKey<Item> PEAR = createCommonTag("fruits/pear");
         public static final TagKey<Item> ORANGE = createCommonTag("fruits/orange");
-        public static final TagKey<Item> KIWI   = createCommonTag("fruits/kiwi");
-        public static final TagKey<Item> LEMON  = createCommonTag("fruits/lemon");
-        public static final TagKey<Item> PEACH  = createCommonTag("fruits/peach");
+        public static final TagKey<Item> LEMON = createCommonTag("fruits/lemon");
+        public static final TagKey<Item> PEACH = createCommonTag("fruits/peach");
+        public static final TagKey<Item> KIWI = createCommonTag("fruits/kiwi");
 
         private static TagKey<Item> createCommonTag(String name){
             return ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", name));

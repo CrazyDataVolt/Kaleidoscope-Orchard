@@ -49,6 +49,8 @@ public class ServerEvent {
         }
     }
 
+
+
     @SubscribeEvent
     public static void onCommonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
@@ -57,33 +59,51 @@ public class ServerEvent {
             //树干
             fire.setFlammable(BlockRegister.ROSACEAE_LOG_BLOCK.get(), 5, 5);
             //树叶
-            fire.setFlammable(BlockRegister.FRUIT_TREE_LEAVES_BLOCK.get(), 30, 60);
+            fire.setFlammable(BlockRegister.ROSACEAE_LEAVES_BLOCK.get(), 30, 60);
             fire.setFlammable(BlockRegister.APPLE_LEAVES_BLOCK.get(), 30, 60);
             fire.setFlammable(BlockRegister.ORANGE_LEAVES_BLOCK.get(), 30, 60);
-            fire.setFlammable(BlockRegister.KIWI_LEAVES_BLOCK.get(), 30, 60);
 
             //树苗嫁接
-            FruitTreeSaplingBlock.registerTransformation(
-                    OrchardTag.CommonItems.ORANGE,
+            FruitTreeSaplingBlock.registerTransformation(OrchardTag.CommonItems.PEAR,
+                    () -> BlockRegister.PEAR_SAPLING_BLOCK.get().defaultBlockState());
+            FruitTreeSaplingBlock.registerTransformation(OrchardTag.CommonItems.ORANGE,
                     () -> BlockRegister.ORANGE_SAPLING_BLOCK.get().defaultBlockState());
-            FruitTreeSaplingBlock.registerTransformation(
-                    OrchardTag.CommonItems.KIWI,
-                    () -> BlockRegister.KIWI_SAPLING_BLOCK.get().defaultBlockState());
-            FruitTreeSaplingBlock.registerTransformation(
-                    OrchardTag.CommonItems.LEMON,
+            FruitTreeSaplingBlock.registerTransformation(OrchardTag.CommonItems.LEMON,
                     () -> BlockRegister.LEMON_SAPLING_BLOCK.get().defaultBlockState());
+            FruitTreeSaplingBlock.registerTransformation(OrchardTag.CommonItems.PEACH,
+                    () -> BlockRegister.PEACH_SAPLING_BLOCK.get().defaultBlockState());
         });
     }
 
     @SubscribeEvent
     public static void onBlockEntityAddBlocks(BlockEntityTypeAddBlocksEvent event) {
         event.modify(
+                com.github.ysbbbbbb.kaleidoscopecookery.init.ModBlocks.CHAIR_BE.get(),
+                BlockRegister.ROSACEAE_CHAIR_BLOCK.get()
+        );
+        event.modify(
+                com.github.ysbbbbbb.kaleidoscopecookery.init.ModBlocks.TABLE_BE.get(),
+                BlockRegister.ROSACEAE_TABLE_BLOCK.get()
+        );
+        event.modify(
+                com.github.ysbbbbbb.kaleidoscopecookery.init.ModBlocks.CHAIR_BE.get(),
+                BlockRegister.ROSACEAE_CHAIR_BLOCK.get()
+        );
+        event.modify(
+                com.github.ysbbbbbb.kaleidoscopecookery.init.ModBlocks.TABLE_BE.get(),
+                BlockRegister.ROSACEAE_TABLE_BLOCK.get()
+        );
+        event.modify(
                 ModBlocks.DRINK_BE.get(),
-                BlockRegister.STRAWBERRY_WINE_BLOCK.get(),
-                BlockRegister.ORANGE_WINE_BLOCK.get(),
-                BlockRegister.KIWI_WINE_BLOCK.get(),
-                BlockRegister.BLUEBERRY_WINE_BLOCK.get(),
-                BlockRegister.GLOW_HONEY_WINE_BLOCK.get()
+                BlockRegister.APPLE_DISTILLED_SPIRIT_BLOCK.get(),
+                BlockRegister.NANGUO_PEAR_BAIJIU_BLOCK.get(),
+                BlockRegister.SPARKLING_SWEET_ORANGE_BLOCK.get(),
+                BlockRegister.LEMON_LIQUEUR_BLOCK.get(),
+                BlockRegister.PEACH_BLOSSOM_WINE_BLOCK.get(),
+                BlockRegister.TRACY_BLOCK.get(),
+                BlockRegister.BLUE_STAR_MORNING_MIST_BLOCK.get(),
+                BlockRegister.BERRY_FREE_BLOCK.get(),
+                BlockRegister.VIOLET_BLOCK.get()
         );
     }
 
@@ -94,7 +114,7 @@ public class ServerEvent {
         registerBucketFluidHandler(event, ItemRegister.KIWI_BUCKET.get());
         registerBucketFluidHandler(event, ItemRegister.BLUEBERRY_BUCKET.get());
         registerBucketFluidHandler(event, ItemRegister.LEMON_BUCKET.get());
-        registerBucketFluidHandler(event, ItemRegister.WATERMELON_BUCKET.get());
+        registerBucketFluidHandler(event, ItemRegister.MELON_BUCKET.get());
     }
 
     private static void registerBucketFluidHandler(RegisterCapabilitiesEvent event, Item targetItem) {

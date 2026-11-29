@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "bark",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": { "item": "kaleidoscope_orchard:stripped_peach_log" }
+  },
+  "result": {
+    "id": "kaleidoscope_orchard:stripped_peach_wood",
+    "count": 3
+  }
+}

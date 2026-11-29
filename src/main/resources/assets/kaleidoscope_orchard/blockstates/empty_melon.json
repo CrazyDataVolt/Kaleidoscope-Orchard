@@ -1,5 +1,5 @@
 {
   "variants": {
-    "": { "model": "kaleidoscope_orchard:block/empty_melon" }
+    "": { "model": "kaleidoscope_orchard:block/food/open_melon/empty" }
   }
 }

@@ -1,13 +1,13 @@
 {
   "variants": {
     "type=bottom": {
-      "model": "kaleidoscope_orchard:block/rutaceae_slab"
+      "model": "kaleidoscope_orchard:block/wood/rutaceae/slab"
     },
     "type=double": {
-      "model": "kaleidoscope_orchard:block/rutaceae_planks"
+      "model": "kaleidoscope_orchard:block/wood/rutaceae/planks"
     },
     "type=top": {
-      "model": "kaleidoscope_orchard:block/rutaceae_slab_top"
+      "model": "kaleidoscope_orchard:block/wood/rutaceae/slab_top"
     }
   }
 }

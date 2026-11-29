@@ -55,13 +55,25 @@ public class FluidRegister {
     public static final Supplier<BaseFlowingFluid.Flowing> FLOWING_LEMON_JUICE;
 
     // 西瓜汁
-    public static final ResourceLocation WATERMELON_JUICE_ID = KaleidoscopeOrchard.path("watermelon_juice");
-    public static final Supplier<FluidType> WATERMELON_JUICE_TYPE =
-            FLUID_TYPES.register("watermelon_juice", () -> new JuiceFluidType(WATERMELON_JUICE_ID, 0));
-    public static final Supplier<BaseFlowingFluid.Source> WATERMELON_JUICE;
-    public static final Supplier<BaseFlowingFluid.Flowing> FLOWING_WATERMELON_JUICE;
+    public static final ResourceLocation MELON_JUICE_ID = KaleidoscopeOrchard.path("melon_juice");
+    public static final Supplier<FluidType> MELON_JUICE_TYPE =
+            FLUID_TYPES.register("melon_juice", () -> new JuiceFluidType(MELON_JUICE_ID, 0));
+    public static final Supplier<BaseFlowingFluid.Source> MELON_JUICE;
+    public static final Supplier<BaseFlowingFluid.Flowing> FLOWING_MELON_JUICE;
 
+    // 苹果汁
+    public static final ResourceLocation APPLE_JUICE_ID = KaleidoscopeOrchard.path("apple_juice");
+    public static final Supplier<FluidType> APPLE_JUICE_TYPE =
+            FLUID_TYPES.register("apple_juice", () -> new JuiceFluidType(APPLE_JUICE_ID, 0));
+    public static final Supplier<BaseFlowingFluid.Source> APPLE_JUICE;
+    public static final Supplier<BaseFlowingFluid.Flowing> FLOWING_APPLE_JUICE;
 
+    // 紫颂果汁
+    public static final ResourceLocation CHORUS_JUICE_ID = KaleidoscopeOrchard.path("chorus_juice");
+    public static final Supplier<FluidType> CHORUS_JUICE_TYPE =
+            FLUID_TYPES.register("chorus_juice", () -> new JuiceFluidType(CHORUS_JUICE_ID, 0));
+    public static final Supplier<BaseFlowingFluid.Source> CHORUS_JUICE;
+    public static final Supplier<BaseFlowingFluid.Flowing> FLOWING_CHORUS_JUICE;
 
 
 
@@ -89,8 +101,16 @@ public class FluidRegister {
                 .bucket(ItemRegister.LEMON_BUCKET);
     }
     private static BaseFlowingFluid.Properties watermelonProperties() {
-        return new BaseFlowingFluid.Properties(WATERMELON_JUICE_TYPE, WATERMELON_JUICE, FLOWING_WATERMELON_JUICE)
-                .bucket(ItemRegister.WATERMELON_BUCKET);
+        return new BaseFlowingFluid.Properties(MELON_JUICE_TYPE, MELON_JUICE, FLOWING_MELON_JUICE)
+                .bucket(ItemRegister.MELON_BUCKET);
+    }
+    private static BaseFlowingFluid.Properties appleProperties() {
+        return new BaseFlowingFluid.Properties(APPLE_JUICE_TYPE, APPLE_JUICE, FLOWING_APPLE_JUICE)
+                .bucket(ItemRegister.APPLE_BUCKET);
+    }
+    private static BaseFlowingFluid.Properties chorusProperties() {
+        return new BaseFlowingFluid.Properties(CHORUS_JUICE_TYPE, CHORUS_JUICE, FLOWING_CHORUS_JUICE)
+                .bucket(ItemRegister.CHORUS_BUCKET);
     }
 
 
@@ -125,10 +145,20 @@ public class FluidRegister {
         FLOWING_LEMON_JUICE = FLUIDS.register("flowing_lemon_juice",
                 () -> new BaseFlowingFluid.Flowing(lemonProperties()));
         // 西瓜汁
-        WATERMELON_JUICE = FLUIDS.register("watermelon_juice",
+        MELON_JUICE = FLUIDS.register("melon_juice",
                 () -> new BaseFlowingFluid.Source(watermelonProperties()));
-        FLOWING_WATERMELON_JUICE = FLUIDS.register("flowing_watermelon_juice",
+        FLOWING_MELON_JUICE = FLUIDS.register("flowing_melon_juice",
                 () -> new BaseFlowingFluid.Flowing(watermelonProperties()));
+        // 苹果汁
+        APPLE_JUICE = FLUIDS.register("apple_juice",
+                () -> new BaseFlowingFluid.Source(appleProperties()));
+        FLOWING_APPLE_JUICE = FLUIDS.register("flowing_apple_juice",
+                () -> new BaseFlowingFluid.Flowing(appleProperties()));
+        // 紫颂果汁
+        CHORUS_JUICE = FLUIDS.register("chorus_juice",
+                () -> new BaseFlowingFluid.Source(chorusProperties()));
+        FLOWING_CHORUS_JUICE = FLUIDS.register("flowing_chorus_juice",
+                () -> new BaseFlowingFluid.Flowing(chorusProperties()));
     }
 
     public FluidRegister() {}

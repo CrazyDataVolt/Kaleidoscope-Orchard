@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "kaleidoscope_orchard:melon_bucket"
+    },
+    {
+      "item": "kaleidoscope_tavern:empty_bottle"
+    },
+    {
+      "item": "kaleidoscope_tavern:empty_bottle"
+    },
+    {
+      "item": "kaleidoscope_tavern:empty_bottle"
+    },
+    {
+      "item": "kaleidoscope_tavern:empty_bottle"
+    }
+  ],
+  "result": {
+    "id": "kaleidoscope_tavern:watermelon_juice",
+    "count": 4
+  }
+}

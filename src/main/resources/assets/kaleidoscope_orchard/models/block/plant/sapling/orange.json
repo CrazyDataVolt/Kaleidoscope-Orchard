@@ -1,0 +1,6 @@
+{
+	"parent": "kaleidoscope_orchard:block/block/plant/sapling/normal",
+	"textures": {
+		"fruit": "kaleidoscope_orchard:block/fruit_on_sapling/orange"
+	}
+}

@@ -1,13 +1,13 @@
 {
   "variants": {
     "type=bottom": {
-      "model": "kaleidoscope_orchard:block/peach_slab"
+      "model": "kaleidoscope_orchard:block/wood/peach/slab"
     },
     "type=double": {
-      "model": "kaleidoscope_orchard:block/peach_planks"
+      "model": "kaleidoscope_orchard:block/wood/peach/planks"
     },
     "type=top": {
-      "model": "kaleidoscope_orchard:block/peach_slab_top"
+      "model": "kaleidoscope_orchard:block/wood/peach/slab_top"
     }
   }
 }

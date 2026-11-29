@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    { "tag": "kaleidoscope_orchard:rutaceae_logs" }
+  ],
+  "result": {
+    "id": "kaleidoscope_orchard:rutaceae_planks",
+    "count": 4
+  }
+}

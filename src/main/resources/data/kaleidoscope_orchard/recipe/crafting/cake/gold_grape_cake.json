@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DDD",
+    "DCD",
+    "BAB"
+  ],
+  "key": {
+    "A": {
+      "item": "kaleidoscope_orchard:cake_base"
+    },
+    "B": {
+      "item": "minecraft:sugar"
+    },
+    "C": {
+      "item": "kaleidoscope_tavern:gold_grape_bucket"
+    },
+    "D": {
+      "item": "kaleidoscope_tavern:gold_grape"
+    }
+  },
+  "result": {
+    "id": "kaleidoscope_orchard:gold_grape_cake"
+  }
+}

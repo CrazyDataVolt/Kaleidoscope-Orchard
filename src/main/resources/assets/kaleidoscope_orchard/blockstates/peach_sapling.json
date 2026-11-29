@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "kaleidoscope_orchard:block/peach_sapling"
+      "model": "kaleidoscope_orchard:block/plant/sapling/peach"
     }
   }
 }

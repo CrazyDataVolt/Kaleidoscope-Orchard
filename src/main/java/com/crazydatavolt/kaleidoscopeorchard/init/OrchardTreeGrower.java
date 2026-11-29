@@ -8,7 +8,7 @@ import net.minecraft.world.level.block.grower.TreeGrower;
 import java.util.Optional;
 
 public class OrchardTreeGrower {
-    public static final TreeGrower FRUIT_TREE_GROWER = buildSimpleTreeGrower("fruit_tree");
+    public static final TreeGrower APPLE_TREE_GROWER = buildSimpleTreeGrower("apple_tree");
     public static final TreeGrower ORANGE_TREE_GROWER = buildSimpleTreeGrower("orange_tree");
     public static final TreeGrower KIWI_TREE_GROWER = buildSimpleTreeGrower("kiwi_tree");
     public static final TreeGrower LEMON_TREE_GROWER = buildSimpleTreeGrower("lemon_tree");

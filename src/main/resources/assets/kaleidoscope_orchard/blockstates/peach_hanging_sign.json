@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "kaleidoscope_orchard:block/peach_hanging_sign"
+      "model": "kaleidoscope_orchard:block/wood/peach/hanging_sign"
     }
   }
 }

@@ -1,15 +1,15 @@
 {
   "variants": {
     "axis=x": {
-      "model": "kaleidoscope_orchard:block/stripped_peach_log_horizontal",
+      "model": "kaleidoscope_orchard:block/wood/peach/stripped_log_horizontal",
       "x": 90,
       "y": 90
     },
     "axis=y": {
-      "model": "kaleidoscope_orchard:block/stripped_peach_log"
+      "model": "kaleidoscope_orchard:block/wood/peach/stripped_log"
     },
     "axis=z": {
-      "model": "kaleidoscope_orchard:block/stripped_peach_log_horizontal",
+      "model": "kaleidoscope_orchard:block/wood/peach/stripped_log_horizontal",
       "x": 90
     }
   }

@@ -1,0 +1,18 @@
+{
+  "type": "create:filling",
+  "ingredients": [
+    {
+      "item": "kaleidoscope_orchard:empty_melon"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 1000,
+      "fluid": "kaleidoscope_orchard:melon_juice"
+    }
+  ],
+  "results": [
+    {
+      "id": "kaleidoscope_orchard:juice_melon"
+    }
+  ]
+}

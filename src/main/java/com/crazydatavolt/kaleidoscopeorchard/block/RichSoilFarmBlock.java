@@ -1,6 +1,7 @@
 package com.crazydatavolt.kaleidoscopeorchard.block;
 
 import com.crazydatavolt.kaleidoscopeorchard.KaleidoscopeOrchard;
+import com.crazydatavolt.kaleidoscopeorchard.compat.ponder.init.PonderCompat;
 import com.crazydatavolt.kaleidoscopeorchard.register.BlockRegister;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -98,6 +99,8 @@ public class RichSoilFarmBlock extends FarmBlock{
 
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> components, TooltipFlag flag) {
-        KaleidoscopeOrchard.addTooltip(components, this.getDescriptionId());
+        if (!PonderCompat.PONDER_LOADED) {
+            KaleidoscopeOrchard.addTooltip(components, this.getDescriptionId());
+        }
     }
 }

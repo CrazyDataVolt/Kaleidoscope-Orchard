@@ -1,0 +1,56 @@
+{
+  "values": [
+    "kaleidoscope_orchard:strawberry",
+    "kaleidoscope_orchard:orange",
+    "kaleidoscope_orchard:kiwi",
+    "kaleidoscope_orchard:lemon",
+    "kaleidoscope_orchard:blueberry",
+
+    "kaleidoscope_orchard:apple_slice",
+    "kaleidoscope_orchard:chorus_slice",
+    "kaleidoscope_orchard:orange_slice",
+    "kaleidoscope_orchard:lemon_slice",
+    "kaleidoscope_orchard:kiwi_slice",
+
+    "kaleidoscope_orchard:chocolate",
+
+    "kaleidoscope_orchard:cake_base",
+    "kaleidoscope_orchard:strawberry_cake",
+    "kaleidoscope_orchard:orange_cake",
+    "kaleidoscope_orchard:kiwi_cake",
+    "kaleidoscope_orchard:blueberry_cake",
+    "kaleidoscope_orchard:sweet_berry_cake",
+    "kaleidoscope_orchard:glow_berry_cake",
+    "kaleidoscope_orchard:grape_cake",
+    "kaleidoscope_orchard:chocolate_cake",
+    "kaleidoscope_orchard:lemon_cake",
+    "kaleidoscope_orchard:watermelon_cake",
+    "kaleidoscope_orchard:chorus_cake",
+    "kaleidoscope_orchard:gold_grape_cake",
+    "kaleidoscope_orchard:green_grape_cake",
+    "kaleidoscope_orchard:ice_grape_cake",
+    "kaleidoscope_orchard:apple_cake",
+
+    "kaleidoscope_orchard:cake_slice",
+    "kaleidoscope_orchard:strawberry_cake_slice",
+    "kaleidoscope_orchard:orange_cake_slice",
+    "kaleidoscope_orchard:kiwi_cake_slice",
+    "kaleidoscope_orchard:blueberry_cake_slice",
+    "kaleidoscope_orchard:sweet_berry_cake_slice",
+    "kaleidoscope_orchard:glow_berry_cake_slice",
+    "kaleidoscope_orchard:grape_cake_slice",
+    "kaleidoscope_orchard:chocolate_cake_slice",
+    "kaleidoscope_orchard:lemon_cake_slice",
+    "kaleidoscope_orchard:watermelon_cake_slice",
+    "kaleidoscope_orchard:chorus_cake_slice",
+    "kaleidoscope_orchard:gold_grape_cake_slice",
+    "kaleidoscope_orchard:green_grape_cake_slice",
+    "kaleidoscope_orchard:ice_grape_cake_slice",
+    "kaleidoscope_orchard:apple_cake_slice",
+
+    "kaleidoscope_orchard:sweet_berry_cookie",
+    "kaleidoscope_orchard:glow_berry_cookie",
+    "kaleidoscope_orchard:blueberry_cookie",
+    "kaleidoscope_orchard:chocolate_cookie"
+  ]
+}

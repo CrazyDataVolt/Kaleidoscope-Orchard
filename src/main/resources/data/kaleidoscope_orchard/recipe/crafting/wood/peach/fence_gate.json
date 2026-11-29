@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "group": "wooden_fence_gate",
+  "pattern": [
+    "S#S",
+    "S#S"
+  ],
+  "key": {
+    "#": { "item": "kaleidoscope_orchard:peach_planks" },
+    "S": { "item": "minecraft:stick" }
+  },
+  "result": {
+    "id": "kaleidoscope_orchard:peach_fence_gate"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "wooden_fence",
+  "pattern": [
+    "#S#",
+    "#S#"
+  ],
+  "key": {
+    "#": { "item": "kaleidoscope_orchard:peach_planks" },
+    "S": { "item": "minecraft:stick" }
+  },
+  "result": {
+    "id": "kaleidoscope_orchard:peach_fence",
+    "count": 3
+  }
+}

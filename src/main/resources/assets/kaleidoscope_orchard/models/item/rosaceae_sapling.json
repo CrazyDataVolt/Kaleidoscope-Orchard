@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "kaleidoscope_orchard:block/rosaceae_sapling"
+    "layer0": "kaleidoscope_orchard:block/wood/rosaceae/sapling"
   }
 }

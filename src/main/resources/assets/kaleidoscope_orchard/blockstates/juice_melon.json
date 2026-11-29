@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "gulps=0": { "model": "kaleidoscope_orchard:block/food/juice_melon/0" },
+    "gulps=1": { "model": "kaleidoscope_orchard:block/food/juice_melon/1" }
+  }
+}

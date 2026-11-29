@@ -15,9 +15,6 @@ public class ServerConfig {
     public static final ModConfigSpec.DoubleValue COMPOST_BIN_CHANCE_MULTPLIER = BUILDER
             .defineInRange("CompostBinChanceMultiplier", 0.25,0.01,1);
 
-    public static final ModConfigSpec.IntValue COMPOST_BIN_TIME = BUILDER
-            .defineInRange("CompostBinTime", 200,20,Integer.MAX_VALUE);
-
     public static final ModConfigSpec.IntValue FRUIT_TREE_LEAVES_FIND_ROOT_RANGE = BUILDER
             .defineInRange("FruitTreeLeavesFindRootRange", 20,5,64);
 

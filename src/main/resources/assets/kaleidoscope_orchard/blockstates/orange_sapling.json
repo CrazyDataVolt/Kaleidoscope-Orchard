@@ -1,5 +1,5 @@
 {
   "variants": {
-    "": { "model": "kaleidoscope_orchard:block/orange_sapling" }
+    "": { "model": "kaleidoscope_orchard:block/plant/sapling/lemon" }
   }
 }

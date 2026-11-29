@@ -1,0 +1,14 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "item": "minecraft:melon"
+    }
+  ],
+  "processing_time": 100,
+  "results": [
+    {
+      "id": "kaleidoscope_orchard:open_melon"
+    }
+  ]
+}

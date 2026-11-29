@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "group": "wooden_pressure_plate",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": { "item": "kaleidoscope_orchard:rosaceae_planks" }
+  },
+  "result": {
+    "id": "kaleidoscope_orchard:rosaceae_pressure_plate"
+  }
+}

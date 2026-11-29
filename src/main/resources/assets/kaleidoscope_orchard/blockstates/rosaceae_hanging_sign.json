@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "kaleidoscope_orchard:block/rosaceae_hanging_sign"
+      "model": "kaleidoscope_orchard:block/wood/rosaceae/hanging_sign"
     }
   }
 }

@@ -1,7 +1,7 @@
 {
   "variants": {
-    "bites=0": { "model": "kaleidoscope_orchard:block/open_melon_0" },
-    "bites=1": { "model": "kaleidoscope_orchard:block/open_melon_1" },
-    "bites=2": { "model": "kaleidoscope_orchard:block/open_melon_2" }
+    "bites=0": { "model": "kaleidoscope_orchard:block/food/open_melon/0" },
+    "bites=1": { "model": "kaleidoscope_orchard:block/food/open_melon/1" },
+    "bites=2": { "model": "kaleidoscope_orchard:block/food/open_melon/2" }
   }
 }

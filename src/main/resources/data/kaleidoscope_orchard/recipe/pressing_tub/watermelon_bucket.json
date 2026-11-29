@@ -1,0 +1,8 @@
+{
+  "type": "kaleidoscope_tavern:pressing_tub",
+  "fluid": "kaleidoscope_orchard:watermelon_juice",
+  "ingredient": {
+    "item": "minecraft:melon_slice"
+  },
+  "fluid_amount": 125
+}

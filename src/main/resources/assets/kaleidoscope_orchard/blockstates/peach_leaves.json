@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "kaleidoscope_orchard:block/peach_leaves"
+      "model": "kaleidoscope_orchard:block/leaves/peach/normal"
     }
   }
 }

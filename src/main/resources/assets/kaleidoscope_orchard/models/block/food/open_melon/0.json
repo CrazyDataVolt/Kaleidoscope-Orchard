@@ -1,0 +1,25 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"parent": "block/block",
+	"textures": {
+		"3": "kaleidoscope_orchard:block/open_melon_top",
+		"4": "block/melon_side",
+		"5": "block/melon_top",
+		"particle": "block/melon_side"
+	},
+	"elements": [
+		{
+			"from": [0, 0, 0],
+			"to": [16, 14, 16],
+			"faces": {
+				"north": {"uv": [0, 2, 16, 16], "texture": "#4"},
+				"east": {"uv": [0, 2, 16, 16], "texture": "#4"},
+				"south": {"uv": [0, 2, 16, 16], "texture": "#4"},
+				"west": {"uv": [0, 2, 16, 16], "texture": "#4"},
+				"up": {"uv": [16, 16, 0, 0], "texture": "#3"},
+				"down": {"uv": [0, 0, 16, 16], "texture": "#5"}
+			}
+		}
+	]
+}

@@ -1,0 +1,136 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"render_type": "cutout",
+	"textures": {
+		"0": "kaleidoscope_orchard:block/brew/peach_blossom_wine",
+		"particle": "kaleidoscope_orchard:block/brew/peach_blossom_wine"
+	},
+	"elements": [
+		{
+			"name": "count1",
+			"from": [5, 0, 6],
+			"to": [11, 1, 10],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 0, 8]},
+			"faces": {
+				"north": {"uv": [10, 8, 16, 9], "texture": "#0"},
+				"east": {"uv": [10, 8, 14, 9], "texture": "#0"},
+				"south": {"uv": [10, 8, 16, 9], "texture": "#0"},
+				"west": {"uv": [10, 8, 14, 9], "texture": "#0"},
+				"up": {"uv": [10, 8, 16, 12], "texture": "#0"},
+				"down": {"uv": [10, 8, 16, 12], "texture": "#0"}
+			}
+		},
+		{
+			"name": "count1",
+			"from": [3, 2, 6],
+			"to": [4, 7, 10],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 0, 8]},
+			"faces": {
+				"north": {"uv": [12, 1, 13, 6], "texture": "#0"},
+				"south": {"uv": [12, 1, 13, 6], "texture": "#0"},
+				"west": {"uv": [0, 0, 4, 5], "texture": "#0"},
+				"up": {"uv": [12, 0, 16, 1], "rotation": 90, "texture": "#0"},
+				"down": {"uv": [0, 6, 4, 7], "rotation": 90, "texture": "#0"}
+			}
+		},
+		{
+			"name": "count1",
+			"from": [4, 1, 6],
+			"to": [12, 7, 10],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 0, 8]},
+			"faces": {
+				"north": {"uv": [4, 1, 12, 7], "texture": "#0"},
+				"east": {"uv": [0, 1, 4, 7], "texture": "#0"},
+				"south": {"uv": [4, 1, 12, 7], "texture": "#0"},
+				"west": {"uv": [4, 1, 0, 7], "texture": "#0"},
+				"up": {"uv": [8, 12, 16, 16], "texture": "#0"},
+				"down": {"uv": [8, 12, 16, 16], "texture": "#0"}
+			}
+		},
+		{
+			"name": "count3",
+			"from": [4, 7, 6],
+			"to": [7, 8, 10],
+			"rotation": {"angle": 0, "axis": "y", "origin": [3, 1, 8]},
+			"faces": {
+				"north": {"uv": [9, 0, 12, 1], "texture": "#0"},
+				"east": {"uv": [0, 0, 4, 1], "texture": "#0"},
+				"south": {"uv": [9, 0, 12, 1], "texture": "#0"},
+				"west": {"uv": [16, 0, 12, 1], "texture": "#0"},
+				"up": {"uv": [12, 12, 15, 16], "texture": "#0"}
+			}
+		},
+		{
+			"name": "count4",
+			"from": [9, 7, 6],
+			"to": [12, 8, 10],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 1, 8]},
+			"faces": {
+				"north": {"uv": [4, 0, 7, 1], "texture": "#0"},
+				"east": {"uv": [0, 0, 4, 1], "texture": "#0"},
+				"south": {"uv": [4, 0, 7, 1], "texture": "#0"},
+				"west": {"uv": [16, 0, 12, 1], "texture": "#0"},
+				"up": {"uv": [9, 12, 12, 16], "texture": "#0"}
+			}
+		},
+		{
+			"name": "count1",
+			"from": [12, 2, 6],
+			"to": [13, 7, 10],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 0, 8]},
+			"faces": {
+				"north": {"uv": [12, 1, 13, 6], "texture": "#0"},
+				"east": {"uv": [0, 0, 4, 5], "texture": "#0"},
+				"south": {"uv": [12, 1, 13, 6], "texture": "#0"},
+				"up": {"uv": [0, 0, 4, 1], "rotation": 90, "texture": "#0"},
+				"down": {"uv": [0, 6, 4, 7], "rotation": 90, "texture": "#0"}
+			}
+		},
+		{
+			"name": "count1",
+			"from": [6.5, 7, 6.5],
+			"to": [9.5, 9, 9.5],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 1, 8]},
+			"faces": {
+				"north": {"uv": [6, 9, 9, 11], "texture": "#0"},
+				"east": {"uv": [6, 9, 9, 11], "texture": "#0"},
+				"south": {"uv": [6, 9, 9, 11], "texture": "#0"},
+				"west": {"uv": [6, 9, 9, 11], "texture": "#0"}
+			}
+		},
+		{
+			"name": "count2",
+			"from": [2.5, 7, 8],
+			"to": [5.5, 10, 8],
+			"rotation": {"angle": 0, "axis": "z", "origin": [4, 8.5, 8]},
+			"faces": {
+				"north": {"uv": [13, 1, 16, 4], "texture": "#0"},
+				"south": {"uv": [16, 1, 13, 4], "texture": "#0"}
+			}
+		},
+		{
+			"name": "count1",
+			"from": [5.5, 9, 6],
+			"to": [10.5, 11, 10],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 0, 8]},
+			"faces": {
+				"north": {"uv": [0, 9, 5, 11], "texture": "#0"},
+				"east": {"uv": [0, 9, 4, 11], "texture": "#0"},
+				"south": {"uv": [0, 9, 5, 11], "texture": "#0"},
+				"west": {"uv": [0, 9, 4, 11], "texture": "#0"},
+				"up": {"uv": [0, 12, 5, 16], "texture": "#0"},
+				"down": {"uv": [0, 12, 5, 16], "texture": "#0"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "count1",
+			"origin": [0, 0, 0],
+			"scope": 0,
+			"color": 0,
+			"children": [0, 1, 2, 3, 4, 5, 6, 7, 8]
+		}
+	]
+}

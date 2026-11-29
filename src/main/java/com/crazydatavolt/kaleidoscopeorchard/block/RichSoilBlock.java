@@ -1,9 +1,14 @@
 package com.crazydatavolt.kaleidoscopeorchard.block;
 
 import com.crazydatavolt.kaleidoscopeorchard.KaleidoscopeOrchard;
+import com.crazydatavolt.kaleidoscopeorchard.compat.ponder.init.PonderCompat;
 import com.crazydatavolt.kaleidoscopeorchard.config.ServerConfig;
 import com.crazydatavolt.kaleidoscopeorchard.mixin.StemBlockAccessorMixin;
 import com.crazydatavolt.kaleidoscopeorchard.register.BlockRegister;
+import com.github.ysbbbbbb.kaleidoscopetavern.block.plant.GrapeCropBlock;
+import com.github.ysbbbbbb.kaleidoscopetavern.block.plant.GrapevineTrellisBlock;
+import com.github.ysbbbbbb.kaleidoscopetavern.block.plant.TrellisBlock;
+import com.github.ysbbbbbb.kaleidoscopetavern.block.properties.TrellisType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
@@ -26,7 +31,7 @@ import net.neoforged.neoforge.common.ItemAbility;
 import net.neoforged.neoforge.common.util.TriState;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.List;
+import java.util.*;
 
 public class RichSoilBlock extends Block {
 
@@ -57,16 +62,31 @@ public class RichSoilBlock extends Block {
     }
 
     public static void growPlant(BlockState state, BlockPos pos, ServerLevel level) {
-        if (state.getBlock() instanceof BonemealableBlock growable && growable.isValidBonemealTarget(level, pos, state)) {
+        if (!tryBonemeal(state, pos, level)) {
+            Block block = state.getBlock();
+            if (block instanceof SugarCaneBlock) {
+                growSugarCane(level, pos);
+            } else if (block instanceof StemBlockAccessorMixin stem) {
+                growMelon(stem, level, pos);
+            } else if (block instanceof GrapevineTrellisBlock) {
+                growGrape(level, pos);
+            } else {
+                //啊，或许我应该在这里加一个事件，便于其他模组扩展……不过也没有多少人会给附属写附属，所以算了吧
+            }
+        }
+    }
+
+    public static boolean tryBonemeal(BlockState state, BlockPos pos, ServerLevel level){
+        Block block = state.getBlock();
+        if (block instanceof BonemealableBlock growable && growable.isValidBonemealTarget(level, pos, state)) {
             if (CommonHooks.canCropGrow(level, pos, state, true)) {
                 growable.performBonemeal(level, level.random, pos, state);
-                CommonHooks.fireCropGrowPost(level, pos, state);
+                BlockState newState = level.getBlockState(pos);
+                CommonHooks.fireCropGrowPost(level, pos, newState);
+                return true;
             }
-        } else if (state.getBlock() instanceof SugarCaneBlock){
-            growSugarCane(level, pos);
-        } else if (state.getBlock() instanceof StemBlockAccessorMixin stem){
-            growMelon(stem, level, pos);
         }
+        return false;
     }
 
     public static void growSugarCane(ServerLevel level, BlockPos pos) {
@@ -102,6 +122,74 @@ public class RichSoilBlock extends Block {
         }
     }
 
+    public static void growGrape(ServerLevel level, BlockPos pos) {//此方法借助ai编写
+        final int radius = 2;
+        final int minX = pos.getX() - radius;
+        final int maxX = pos.getX() + radius;
+        final int minY = pos.getY();
+        final int maxY = pos.getY() + radius * 4;
+        final int minZ = pos.getZ() - radius;
+        final int maxZ = pos.getZ() + radius;
+
+        Set<BlockPos> visited = new HashSet<>();
+        Deque<BlockPos> queue = new ArrayDeque<>();
+
+        visited.add(pos);
+        queue.add(pos);
+
+        int foundCount = 0; // 已搜索到的符合方块数量（出队计数）
+        int bonemealSuccess = 0; // 成功施加骨粉的次数
+        Direction[] allowDirection = {
+                Direction.UP,
+                Direction.NORTH,
+                Direction.EAST,
+                Direction.SOUTH,
+                Direction.WEST
+        }; //允许的方向
+
+        while (!queue.isEmpty()) {
+            BlockPos current = queue.poll();
+            BlockState state = level.getBlockState(current);
+
+            // 对当前方块或下方的果实施加骨粉（每个方块只会入队一次，因此只会施加一次）
+            if (tryBonemeal(state, current, level)) {
+                bonemealSuccess++;
+            } else if (state.getValue(TrellisBlock.TYPE) != TrellisType.SINGLE) {
+                BlockPos cropPos = current.below();
+                BlockState cropState = level.getBlockState(cropPos);
+                if (cropState.getBlock() instanceof GrapeCropBlock) {
+                    if (tryBonemeal(cropState, cropPos, level)) {
+                        bonemealSuccess++;
+                    }
+                }
+            }
+
+            foundCount++;
+
+            // 结束条件：成功施加 4 次骨粉，或已搜索到 36 个符合方块
+            if (foundCount >= 36 || bonemealSuccess >= 4) break;
+
+            // 遍历允许的方向，寻找相连的方块
+            for (Direction dir : allowDirection) {
+
+                BlockPos neighbor = current.relative(dir);
+                if (visited.contains(neighbor) || !isInRange(neighbor, minX, maxX, minY, maxY, minZ, maxZ)) continue;
+
+                BlockState neighborState = level.getBlockState(neighbor);
+                if (neighborState.getBlock() instanceof GrapevineTrellisBlock) {
+                    visited.add(neighbor);
+                    queue.add(neighbor);
+                }
+            }
+        }
+    }
+
+    private static boolean isInRange(BlockPos pos, int minX, int maxX, int minY, int maxY, int minZ, int maxZ) {
+        return pos.getX() >= minX && pos.getX() <= maxX
+                && pos.getY() >= minY && pos.getY() <= maxY
+                && pos.getZ() >= minZ && pos.getZ() <= maxZ;
+    }
+
     @Override
     public @Nullable BlockState getToolModifiedState(BlockState state, UseOnContext context, ItemAbility ability, boolean simulate) {
         if (ability.equals(ItemAbilities.HOE_TILL) && context.getLevel().getBlockState(context.getClickedPos().above()).isAir()) {
@@ -120,6 +208,8 @@ public class RichSoilBlock extends Block {
 
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> components, TooltipFlag flag) {
-        KaleidoscopeOrchard.addTooltip(components, this.getDescriptionId());
+        if (!PonderCompat.PONDER_LOADED) {
+            KaleidoscopeOrchard.addTooltip(components, this.getDescriptionId());
+        }
     }
 }

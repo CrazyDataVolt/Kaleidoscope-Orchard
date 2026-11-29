@@ -6,7 +6,7 @@ public class CilentConfig {
     private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
 
     public static final ModConfigSpec.BooleanValue CAKE_WITH_SPECIAL_OUTLINE = BUILDER
-            .define("cake_with_special_outline", true);
+            .define("cakeWithSpecialOutline", true);
 
     public static final ModConfigSpec SPEC = BUILDER.build();
 }

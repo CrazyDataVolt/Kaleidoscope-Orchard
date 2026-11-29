@@ -2,6 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
+    "DDD",
+    "DCD",
     "BAB"
   ],
   "key": {
@@ -9,7 +11,13 @@
       "item": "kaleidoscope_orchard:cake_base"
     },
     "B": {
-      "item": "kaleidoscope_orchard:glow_berry_jam"
+      "item": "minecraft:sugar"
+    },
+    "C": {
+      "item": "kaleidoscope_tavern:glow_berries_bucket"
+    },
+    "D": {
+      "item": "minecraft:glow_berries"
     }
   },
   "result": {

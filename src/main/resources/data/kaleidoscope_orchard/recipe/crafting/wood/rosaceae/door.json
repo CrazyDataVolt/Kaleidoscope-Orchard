@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "doors",
+  "pattern": [
+    "##",
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {"item": "kaleidoscope_orchard:rosaceae_planks"}
+  },
+  "result": {
+    "id": "kaleidoscope_orchard:rosaceae_door",
+    "count": 3
+  }
+}

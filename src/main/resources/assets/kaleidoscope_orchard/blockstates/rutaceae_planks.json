@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "kaleidoscope_orchard:block/rutaceae_planks"
+      "model": "kaleidoscope_orchard:block/wood/rutaceae/planks"
     }
   }
 }

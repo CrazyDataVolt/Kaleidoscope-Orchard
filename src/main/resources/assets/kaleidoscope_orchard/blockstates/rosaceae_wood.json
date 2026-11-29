@@ -1,15 +1,15 @@
 {
   "variants": {
     "axis=x": {
-      "model": "kaleidoscope_orchard:block/rosaceae_wood",
+      "model": "kaleidoscope_orchard:block/wood/rosaceae/wood",
       "x": 90,
       "y": 90
     },
     "axis=y": {
-      "model": "kaleidoscope_orchard:block/rosaceae_wood"
+      "model": "kaleidoscope_orchard:block/wood/rosaceae/wood"
     },
     "axis=z": {
-      "model": "kaleidoscope_orchard:block/rosaceae_wood",
+      "model": "kaleidoscope_orchard:block/wood/rosaceae/wood",
       "x": 90
     }
   }
