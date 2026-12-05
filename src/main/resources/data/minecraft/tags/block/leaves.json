@@ -2,9 +2,11 @@
   "values": [
     "kaleidoscope_orchard:rosaceae_leaves",
     "kaleidoscope_orchard:rutaceae_leaves",
-    "kaleidoscope_orchard:peach_leaves",
+    "kaleidoscope_orchard:peach_normal_leaves",
     "kaleidoscope_orchard:apple_leaves",
+    "kaleidoscope_orchard:pear_leaves",
     "kaleidoscope_orchard:orange_leaves",
-    "kaleidoscope_orchard:kiwi_leaves"
+    "kaleidoscope_orchard:lemon_leaves",
+    "kaleidoscope_orchard:peach_fruit_leaves"
   ]
 }
